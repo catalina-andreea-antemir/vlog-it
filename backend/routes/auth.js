@@ -15,24 +15,24 @@ router.post("/register", async (req, res) => {
         } = req.body || {};
 
         if (!name || !phone || !email || !password || !confirmPassword) {
-            return res.status(400).json({ message: "Toate câmpurile sunt obligatorii" });
+            return res.status(400).json({ message: "All fields are necessary" });
         }
 
         if (password !== confirmPassword) {
-            return res.status(400).json({ message: "Parolele nu coincid" });
+            return res.status(400).json({ message: "Passwords don't match" });
         }
 
         const existingUser = await User.findOne({ email });
 
         if (existingUser) {
-            return res.status(409).json({ message: "Există deja un cont cu acest email" });
+            return res.status(409).json({ message: "An account with this email already exists" });
         }
 
         const hashedPassword = await bcrypt.hash(password, 10);
         const user = await User.create({ name, phone, email, password: hashedPassword });
 
         res.status(201).json({
-            message: "Cont creat cu succes",
+            message: "Account created successfuly",
             user: {
                 id: user._id,
                 name: user.name,
