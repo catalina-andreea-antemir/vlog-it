@@ -6,11 +6,13 @@ require("./database/User");
 require("./database/Vlog");
 const cors = require("cors"); 
 const authRoutes = require("./routes/auth");
+const vlogRoutes = require("./routes/vlogs");
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 app.use("/api/auth", authRoutes);
+app.use("/api/vlogs", vlogRoutes);
 
 app.get("/", (req, res) => {
     res.send("Server works");
