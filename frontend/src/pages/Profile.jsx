@@ -49,7 +49,7 @@ export default function Profile() {
                     <p>{user.email}</p>
                     <p>{user.phone}</p>
                 </div>
-                <button className="primary-button" onClick={() => setShowModal(true)}>Post a vlog</button>
+                <button className="primary-button" onClick={() => setShowModal(true)}>Posteaza un vlog acum!</button>
             </div>
 
             {message && <p className="success">{message}</p>}
@@ -57,7 +57,7 @@ export default function Profile() {
 
             <h2 className="section-title">My vlogs</h2>
             {loading && <p>Loading...</p>}
-            {!loading && vlogs.length === 0 && <p>You haven't posted any vlog yet.</p>}
+            {!loading && vlogs.length === 0 && <p>N-ai postat vloguri inca. FA-O!.</p>}
 
             <div className="vlog-grid">
                 {vlogs.map((vlog) => (

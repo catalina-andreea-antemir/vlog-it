@@ -10,13 +10,12 @@ export default function Register() {
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
 
-    //only one header for all imputs: it uses the impu's name atribute
     function handleChange(e) {
         setForm({ ...form, [e.target.name]: e.target.value });
     }
 
     async function handleSubmit(e) {
-        e.preventDefault(); //otherwise the browser reloads the page
+        e.preventDefault();
         setError("");
 
         if (form.password !== form.confirmPassword) {
@@ -34,12 +33,11 @@ export default function Register() {
             const data = await res.json();
 
             if (!res.ok) {
-                // 400/409/500 : the message comes directly from backend
                 setError(data.message || "Registration failed");
                 return;
             }
 
-            navigate("/login", { state: { message: "Account created successfully! Now login" } });
+            navigate("/login", { state: { message: "Ai creat contul! Acum logheaza-te!" } });
         } catch {
             setError("Server unresponsive");
         } finally {
@@ -60,7 +58,7 @@ export default function Register() {
             {error && <p className="error">{error}</p>}
 
             <button type="submit" disabled={loading}>{loading ? "Sending..." : "Register"}</button>
-            <p>Do you already have an account? <Link to="/login">Login</Link></p>
+            <p>Ai deja cont? <Link to="/login">Login</Link></p>
         </form>
         </section>
     );

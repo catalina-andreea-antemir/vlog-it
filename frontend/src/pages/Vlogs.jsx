@@ -65,9 +65,9 @@ export default function Vlogs() {
         <section className="page vlogs-page">
             {error && <p className="error">{error}</p>}
 
-            <h2 className="section-title">THE BEST VLOGS</h2>
+            <h2 className="section-title">Cele mai misto vloguri</h2>
             {topVlogs.length === 0 ? (
-                <p>No vlogs yet.</p>
+                <p>Niciun vlog deocamdata...</p>
             ) : (
                 <div className="vlog-grid leaderboard">
                     {topVlogs.map((vlog, index) => (
@@ -80,7 +80,7 @@ export default function Vlogs() {
             )}
 
             <div className="vlogs-header">
-                <h2 className="section-title">IT Vlogs</h2>
+                <h2 className="section-title">VlogIT</h2>
                 <FiltersMenu selectedTags={selectedTags} onChange={setSelectedTags} />
             </div>
 
@@ -96,7 +96,7 @@ export default function Vlogs() {
             )}
 
             {loading && <p>Loading...</p>}
-            {!loading && vlogs.length === 0 && <p>No vlogs match these filters.</p>}
+            {!loading && vlogs.length === 0 && <p>Nu exista vloguri cu aceste filtre</p>}
 
             <div className="vlog-grid">
                 {vlogs.map((vlog) => (

@@ -29,11 +29,11 @@ export default function Login() {
             const data = await res.json();
 
             if (!res.ok) {
-                setError(data.message || "Login failed");
+                setError(data.message || "Autentificarea a eșuat");
                 return;
             }
 
-            login(data.user, data.token); //saves to state + localStorage
+            login(data.user, data.token);
             navigate("/profile");
         } catch {
             setError("Server unresponsive");
@@ -55,7 +55,7 @@ export default function Login() {
                 {error && <p className="error">{error}</p>}
 
                 <button type="submit" disabled={loading}>{loading ? "Signing in..." : "Login"}</button>
-                <p>Don't have an account? <Link to="/register">Register</Link></p>
+                <p>Nu ai cont? <Link to="/register">DE CE? Creează unul!!!</Link></p>
             </form>
         </section>
     );
